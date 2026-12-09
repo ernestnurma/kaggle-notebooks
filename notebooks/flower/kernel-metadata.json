@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/flower",
+  "id_no": 55426713,
+  "title": "flower",
+  "code_file": "flower.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nurmukhammedernestov/data-set"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:7251358b29231b2d9eab6dfe950c0cfcc37fdf4fc1fe998b4d8e2caf393f3e8a",
+  "machine_shape": "Gpu"
+}

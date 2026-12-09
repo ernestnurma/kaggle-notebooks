@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebook6df198c6db",
+  "id_no": 53540402,
+  "title": "notebook6df198c6db",
+  "code_file": "notebook6df198c6db.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "sudalairajkumar/cryptocurrencypricehistory"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

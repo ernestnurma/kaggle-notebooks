@@ -1,0 +1,15 @@
+# secrets
+.env
+kaggle.json
+
+# local environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# datasets and training outputs (downloaded / regenerated locally)
+data/
+**/outputs/
+*.keras
+*.h5

@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebook6dc2bb2d92",
+  "id_no": 53519976,
+  "title": "notebook6dc2bb2d92",
+  "code_file": "notebook6dc2bb2d92.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "mohithrajashekar/bitcoin-prices-2014-to-feb-1-2022"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

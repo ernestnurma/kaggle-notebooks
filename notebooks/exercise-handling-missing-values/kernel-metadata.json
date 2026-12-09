@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/exercise-handling-missing-values",
+  "id_no": 51258737,
+  "title": "Exercise: Handling Missing Values",
+  "code_file": "exercise-handling-missing-values.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "aparnashastry/building-permit-applications-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:287c4e0e224e592dc6113940a6cf3d099b814c7bff0c1e8da57f8e6bad123ac5",
+  "machine_shape": "None"
+}

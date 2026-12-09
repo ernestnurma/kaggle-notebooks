@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/lung-check",
+  "id_no": 80817338,
+  "title": "Lung-check",
+  "code_file": "lung-check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "paultimothymooney/chest-xray-pneumonia"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:4350fc8055c5007e4c24dd31e4e4ab30ccdad9e17742517e1784b29466212bf1",
+  "machine_shape": "None"
+}

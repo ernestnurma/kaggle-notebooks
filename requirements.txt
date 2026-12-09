@@ -1,0 +1,12 @@
+kaggle
+six
+tensorflow
+scikit-learn
+matplotlib
+seaborn
+pillow
+opencv-python-headless
+pandas
+jupyter
+nbconvert
+ipykernel

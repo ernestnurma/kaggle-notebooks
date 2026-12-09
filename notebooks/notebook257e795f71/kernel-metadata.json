@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebook257e795f71",
+  "id_no": 53379621,
+  "title": "notebook257e795f71",
+  "code_file": "notebook257e795f71.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "kanchana1990/world-air-quality-data-2024-updated"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

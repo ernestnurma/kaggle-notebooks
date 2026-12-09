@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebook23382ff96f",
+  "id_no": 58560548,
+  "title": "notebook23382ff96f",
+  "code_file": "notebook23382ff96f.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nurmukhammedernestov/road-signs"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9e7fda277d7553e184c5146a8d2b68f8c6f470c719a13c08452ba38b27d65501",
+  "machine_shape": "None"
+}

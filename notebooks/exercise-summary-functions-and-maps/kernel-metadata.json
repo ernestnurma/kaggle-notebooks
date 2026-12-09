@@ -1,0 +1,30 @@
+{
+  "id": "nurmukhammedernestov/exercise-summary-functions-and-maps",
+  "id_no": 49975775,
+  "title": "Exercise: Summary Functions and Maps",
+  "code_file": "exercise-summary-functions-and-maps.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "rtatman/188-million-us-wildfires",
+    "nolanbconaway/pitchfork-data",
+    "datasnaek/chess",
+    "nasa/kepler-exoplanet-search-results",
+    "dansbecker/powerlifting-database",
+    "residentmario/ramen-ratings",
+    "residentmario/things-on-reddit",
+    "datasnaek/youtube-new",
+    "jpmiller/publicassistance",
+    "zynicide/wine-reviews"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:618db94e0a0ecfecbf8f52abb510c5b9fb718f0f057a9f37988bebfc3051f849",
+  "machine_shape": "None"
+}

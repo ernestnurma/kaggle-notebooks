@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebookc637961c48",
+  "id_no": 66805963,
+  "title": "notebookc637961c48",
+  "code_file": "notebookc637961c48.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nurmukhammedernestov/home-loan-appr"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

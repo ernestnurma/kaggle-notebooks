@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/notebook54009c2651",
+  "id_no": 57783768,
+  "title": "notebook54009c2651",
+  "code_file": "notebook54009c2651.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nurmukhammedernestov/aug-gestures"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:16818676e778bfe1fe392473c3b38bc4ee9a6d5d7cde03a1cb11c5186639573b",
+  "machine_shape": "None"
+}

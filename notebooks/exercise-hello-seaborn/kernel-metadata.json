@@ -1,0 +1,21 @@
+{
+  "id": "nurmukhammedernestov/exercise-hello-seaborn",
+  "id_no": 53048328,
+  "title": "Exercise: Hello, Seaborn",
+  "code_file": "exercise-hello-seaborn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "alexisbcook/data-for-datavis"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:fd7fc0a352fc3bf80e4dd2232feb5fafe4183c2b46fb22f1ecb54c934b293875",
+  "machine_shape": "None"
+}
