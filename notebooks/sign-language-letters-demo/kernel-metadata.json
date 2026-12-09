@@ -1,0 +1,16 @@
+{
+  "id": "nurmukhammedernestov/sign-language-letters-model-demo",
+  "title": "Sign Language Letters - Model Demo",
+  "code_file": "sign-language-letters-demo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["computer vision", "classification", "beginner"],
+  "dataset_sources": ["nurmukhammedernestov/letters-more-classes"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": ["nurmukhammedernestov/sign-language-letters/scikitLearn/landmarks-logreg/1"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "nurmukhammedernestov/titanic-feature-engineering-gradient-boosting",
+  "title": "Titanic: Feature Engineering + Gradient Boosting",
+  "code_file": "titanic.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": ["beginner", "classification", "feature engineering"],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": ["titanic"],
+  "model_sources": []
+}

@@ -1,0 +1,704 @@
+{
+  "title": "Sign Language Letters - Hand Landmarks",
+  "subtitle": "21 MediaPipe hand keypoints for 775 photos of 8 sign-language letters",
+  "id": "nurmukhammedernestov/sign-language-hand-landmarks",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "computer vision",
+    "tabular",
+    "multiclass classification",
+    "image"
+  ],
+  "description": "Hand landmarks for 8 sign-language letters (**A, B, C, D, E, F, K, L**), extracted with **MediaPipe Hand Landmarker** from my image dataset [letters-more-classes](https://www.kaggle.com/datasets/nurmukhammedernestov/letters-more-classes).\n\nEach row is one photo. For every photo there are the **21 hand keypoints** (wrist, and 4 joints per finger):\n- `<point>_x`, `<point>_y`, `<point>_z`: image landmarks (x, y normalised to 0-1 by image size)\n- `<point>_wx`, `<point>_wy`, `<point>_wz`: 3-D world landmarks in metres, centred on the hand\n\n### Why landmarks?\nA CNN trained on the raw photos learned the background and camera as much as the hand: trained on webcam frames it reached only ~71% on phone photos. A simple logistic regression on these landmarks reaches **100% on the phone photos** when trained only on the webcam frames, because landmarks ignore background, lighting and skin tone. See the notebook [sign-lang-landmarks](https://www.kaggle.com/code/nurmukhammedernestov/sign-lang-landmarks).\n\n### Contents\n| | |\n|---|---|\n| Rows | 775 (673 webcam frames, 102 phone photos) |\n| Classes | 8 letters, 73-114 images each |\n| Hand found | 775 / 775 |\n\n### Tips\n- Make features position- and size-invariant: subtract the wrist, divide by the wrist -> middle_mcp distance.\n- For an honest score, train on `source == \"webcam\"` and test on `source == \"phone\"`: consecutive webcam frames are near-duplicates, so a random split is optimistic.\n- Phone photos are stored sideways with an EXIF rotation tag; the coordinates here are already for the upright image.\n\n### How it was made\n`build_landmarks.py` (included) runs MediaPipe Hand Landmarker (float16 model) on every image with `num_hands=1`.\n",
+  "resources": [
+    {
+      "path": "hand_landmarks.csv",
+      "description": "One row per image: letter, camera source, handedness and 21 image + world hand landmarks",
+      "schema": {
+        "fields": [
+          {
+            "name": "image",
+            "description": "Path of the source image inside the letters-more-classes dataset, e.g. A-samples/100.jpg",
+            "type": "string"
+          },
+          {
+            "name": "letter",
+            "description": "Sign-language letter shown by the hand: A, B, C, D, E, F, K or L (the target)",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "description": "Camera: \"webcam\" (224x224 frames) or \"phone\" (front camera photos)",
+            "type": "string"
+          },
+          {
+            "name": "width",
+            "description": "Image width in pixels after applying the EXIF rotation",
+            "type": "integer"
+          },
+          {
+            "name": "height",
+            "description": "Image height in pixels after applying the EXIF rotation",
+            "type": "integer"
+          },
+          {
+            "name": "hand_detected",
+            "description": "Whether MediaPipe found a hand (true for every row)",
+            "type": "boolean"
+          },
+          {
+            "name": "handedness",
+            "description": "Hand side reported by MediaPipe: Left or Right (mirrored selfie cameras can flip it)",
+            "type": "string"
+          },
+          {
+            "name": "handedness_score",
+            "description": "MediaPipe confidence for the handedness label, 0-1",
+            "type": "number"
+          },
+          {
+            "name": "wrist_x",
+            "description": "wrist: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "wrist_y",
+            "description": "wrist: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "wrist_z",
+            "description": "wrist: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_x",
+            "description": "thumb cmc: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_y",
+            "description": "thumb cmc: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_z",
+            "description": "thumb cmc: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_x",
+            "description": "thumb mcp: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_y",
+            "description": "thumb mcp: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_z",
+            "description": "thumb mcp: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_x",
+            "description": "thumb ip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_y",
+            "description": "thumb ip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_z",
+            "description": "thumb ip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_x",
+            "description": "thumb tip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_y",
+            "description": "thumb tip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_z",
+            "description": "thumb tip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_x",
+            "description": "index mcp: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_y",
+            "description": "index mcp: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_z",
+            "description": "index mcp: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_x",
+            "description": "index pip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_y",
+            "description": "index pip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_z",
+            "description": "index pip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_x",
+            "description": "index dip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_y",
+            "description": "index dip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_z",
+            "description": "index dip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_x",
+            "description": "index tip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_y",
+            "description": "index tip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_z",
+            "description": "index tip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_x",
+            "description": "middle mcp: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_y",
+            "description": "middle mcp: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_z",
+            "description": "middle mcp: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_x",
+            "description": "middle pip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_y",
+            "description": "middle pip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_z",
+            "description": "middle pip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_x",
+            "description": "middle dip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_y",
+            "description": "middle dip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_z",
+            "description": "middle dip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_x",
+            "description": "middle tip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_y",
+            "description": "middle tip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_z",
+            "description": "middle tip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_x",
+            "description": "ring mcp: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_y",
+            "description": "ring mcp: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_z",
+            "description": "ring mcp: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_x",
+            "description": "ring pip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_y",
+            "description": "ring pip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_z",
+            "description": "ring pip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_x",
+            "description": "ring dip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_y",
+            "description": "ring dip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_z",
+            "description": "ring dip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_x",
+            "description": "ring tip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_y",
+            "description": "ring tip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_z",
+            "description": "ring tip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_x",
+            "description": "pinky mcp: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_y",
+            "description": "pinky mcp: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_z",
+            "description": "pinky mcp: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_x",
+            "description": "pinky pip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_y",
+            "description": "pinky pip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_z",
+            "description": "pinky pip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_x",
+            "description": "pinky dip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_y",
+            "description": "pinky dip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_z",
+            "description": "pinky dip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_x",
+            "description": "pinky tip: image landmark x, normalised to 0-1 by image width",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_y",
+            "description": "pinky tip: image landmark y, normalised to 0-1 by image height",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_z",
+            "description": "pinky tip: image landmark depth relative to the wrist (same scale as x; smaller = closer to camera)",
+            "type": "number"
+          },
+          {
+            "name": "wrist_wx",
+            "description": "wrist: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "wrist_wy",
+            "description": "wrist: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "wrist_wz",
+            "description": "wrist: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_wx",
+            "description": "thumb cmc: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_wy",
+            "description": "thumb cmc: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_cmc_wz",
+            "description": "thumb cmc: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_wx",
+            "description": "thumb mcp: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_wy",
+            "description": "thumb mcp: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_mcp_wz",
+            "description": "thumb mcp: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_wx",
+            "description": "thumb ip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_wy",
+            "description": "thumb ip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_ip_wz",
+            "description": "thumb ip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_wx",
+            "description": "thumb tip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_wy",
+            "description": "thumb tip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "thumb_tip_wz",
+            "description": "thumb tip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_wx",
+            "description": "index mcp: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_wy",
+            "description": "index mcp: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_mcp_wz",
+            "description": "index mcp: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_wx",
+            "description": "index pip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_wy",
+            "description": "index pip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_pip_wz",
+            "description": "index pip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_wx",
+            "description": "index dip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_wy",
+            "description": "index dip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_dip_wz",
+            "description": "index dip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_wx",
+            "description": "index tip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_wy",
+            "description": "index tip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "index_tip_wz",
+            "description": "index tip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_wx",
+            "description": "middle mcp: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_wy",
+            "description": "middle mcp: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_mcp_wz",
+            "description": "middle mcp: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_wx",
+            "description": "middle pip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_wy",
+            "description": "middle pip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_pip_wz",
+            "description": "middle pip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_wx",
+            "description": "middle dip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_wy",
+            "description": "middle dip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_dip_wz",
+            "description": "middle dip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_wx",
+            "description": "middle tip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_wy",
+            "description": "middle tip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "middle_tip_wz",
+            "description": "middle tip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_wx",
+            "description": "ring mcp: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_wy",
+            "description": "ring mcp: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_mcp_wz",
+            "description": "ring mcp: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_wx",
+            "description": "ring pip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_wy",
+            "description": "ring pip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_pip_wz",
+            "description": "ring pip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_wx",
+            "description": "ring dip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_wy",
+            "description": "ring dip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_dip_wz",
+            "description": "ring dip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_wx",
+            "description": "ring tip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_wy",
+            "description": "ring tip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "ring_tip_wz",
+            "description": "ring tip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_wx",
+            "description": "pinky mcp: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_wy",
+            "description": "pinky mcp: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_mcp_wz",
+            "description": "pinky mcp: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_wx",
+            "description": "pinky pip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_wy",
+            "description": "pinky pip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_pip_wz",
+            "description": "pinky pip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_wx",
+            "description": "pinky dip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_wy",
+            "description": "pinky dip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_dip_wz",
+            "description": "pinky dip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_wx",
+            "description": "pinky tip: 3-D world landmark x in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_wy",
+            "description": "pinky tip: 3-D world landmark y in metres, origin at the hand centre",
+            "type": "number"
+          },
+          {
+            "name": "pinky_tip_wz",
+            "description": "pinky tip: 3-D world landmark z in metres, origin at the hand centre",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "path": "build_landmarks.py",
+      "description": "Script that produced hand_landmarks.csv from the image dataset with MediaPipe"
+    }
+  ],
+  "image": "cover/dataset-cover-image.png",
+  "expectedUpdateFrequency": "never",
+  "userSpecifiedSources": "Derived from my own image dataset https://www.kaggle.com/datasets/nurmukhammedernestov/letters-more-classes (photos taken with a 224x224 webcam and a phone front camera). Landmarks extracted with MediaPipe Hand Landmarker (https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker), float16 model, num_hands=1."
+}

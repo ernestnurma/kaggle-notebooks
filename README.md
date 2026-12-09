@@ -31,3 +31,9 @@ set -a; source <(sed -E 's/^([A-Za-z_]+) *= */\1=/' .env); set +a; export KAGGLE
 # push a notebook back to Kaggle as a new version
 .venv/bin/kaggle kernels push -p notebooks/sign-lang
 ```
+
+## Layout
+
+- `notebooks/<slug>/`: Kaggle notebooks and scripts, each with its `kernel-metadata.json`
+- `datasets/<slug>/`: datasets I published on Kaggle (`kaggle datasets version -p datasets/<slug> -m "..."` to update)
+- `kaggle-models/publish.py`: stages model cards and weights for `kaggle models create` / `kaggle models instances create`
