@@ -13,3 +13,4 @@ data/
 **/outputs/
 *.keras
 *.h5
+models/

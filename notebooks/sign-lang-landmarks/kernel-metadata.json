@@ -1,0 +1,18 @@
+{
+  "id": "nurmukhammedernestov/sign-lang-landmarks",
+  "title": "sign-lang-landmarks",
+  "code_file": "sign-lang-landmarks.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nurmukhammedernestov/letters-more-classes"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -10,3 +10,5 @@ pandas
 jupyter
 nbconvert
 ipykernel
+mediapipe
+joblib
