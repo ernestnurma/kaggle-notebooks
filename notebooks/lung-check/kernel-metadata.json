@@ -15,7 +15,5 @@
   ],
   "kernel_sources": [],
   "competition_sources": [],
-  "model_sources": [],
-  "docker_image": "gcr.io/kaggle-images/python@sha256:4350fc8055c5007e4c24dd31e4e4ab30ccdad9e17742517e1784b29466212bf1",
-  "machine_shape": "None"
+  "model_sources": []
 }
